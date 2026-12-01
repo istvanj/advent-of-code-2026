@@ -17,4 +17,4 @@ out/
 .kotlin
 
 ### Advent of Code input files ###
-src/**/*.txt
+**/src/**/*.txt

@@ -4,22 +4,32 @@ import dev.istvanjakab.aoc2026.checkResult
 import dev.istvanjakab.aoc2026.readInputToList
 
 const val TOP_N = 3
-const val EXPECTED_EXAMPLE_RESULT = 186276
+const val PART1_EXPECTED_EXAMPLE_RESULT = 186276
+const val PART2_EXPECTED_EXAMPLE_RESULT = 193050
 
 /**
  * [Description](https://adventofcode.com/2026/day/1)
  */
 fun main() {
     val exampleIdList = readInputToList("Day01-example.txt")
-    checkResult(EXPECTED_EXAMPLE_RESULT, part1(exampleIdList))
+    checkResult(PART1_EXPECTED_EXAMPLE_RESULT, part1(exampleIdList))
 
-    val part1Input = readInputToList("Day01.txt")
-    println(part1(part1Input))
+    val idList = readInputToList("Day01.txt")
+    println(part1(idList))
+
+    checkResult(PART2_EXPECTED_EXAMPLE_RESULT, part2(exampleIdList))
+    println(part2(idList))
 }
 
-fun part1(idList: List<Int>): Int = idList.distinct()
+private fun part1(idList: List<Int>): Int =
+    multiplyTopNSortedWith(idList) { p0, p1 -> p1.second.compareTo(p0.second) }
+
+private fun part2(idList: List<Int>): Int =
+    multiplyTopNSortedWith(idList) { p0, p1 -> p0.second.compareTo(p1.second) }
+
+private fun multiplyTopNSortedWith(idList: List<Int>, comparator: Comparator<in Pair<Int, Int>>): Int = idList.distinct()
     .associateWith { idList.count { item -> it == item } }
     .toList()
-    .sortedByDescending { it.second }
+    .sortedWith(comparator)
     .take(TOP_N)
     .fold(1) { acc, pair -> acc * pair.first }

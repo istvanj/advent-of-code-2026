@@ -3,9 +3,9 @@ package dev.istvanjakab.aoc2026.day01
 import dev.istvanjakab.aoc2026.checkResult
 import dev.istvanjakab.aoc2026.readInputToList
 
-const val TOP_N = 3
-const val PART1_EXPECTED_EXAMPLE_RESULT = 186276
-const val PART2_EXPECTED_EXAMPLE_RESULT = 193050
+private const val TOP_N = 3
+private const val PART1_EXPECTED_EXAMPLE_RESULT = 186276
+private const val PART2_EXPECTED_EXAMPLE_RESULT = 193050
 
 /**
  * [Description](https://adventofcode.com/2026/day/1)

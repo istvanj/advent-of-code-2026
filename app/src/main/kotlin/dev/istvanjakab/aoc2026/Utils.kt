@@ -11,4 +11,10 @@ fun readInputToString(source: String): String = getBufferedReader(source)
     ?.readAllAsString()
     ?: error("Resource $source not found!")
 
+fun readInputToListOfLists(source: String): List<List<Char>> = getBufferedReader(source)
+    ?.readLines()
+    ?.map { it.toCharArray().toList() }
+    ?: error("Resource $source not found!")
+
+
 private fun getBufferedReader(source: String) = object {}.javaClass.getResourceAsStream("/$source")?.bufferedReader()
